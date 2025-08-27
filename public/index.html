@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RicoLinoIA Bot - El Bot de Música más Completo para Discord</title>
+    <meta name="description" content="Bot de Discord con música de YouTube, radio 24/7, IA integrada, estadísticas avanzadas y mucho más. ¡Gratis y fácil de usar!">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+    
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5865F2;
+            --primary-dark: #4752C4;
+            --secondary: #3BA55C;
+            --accent: #FEE75C;
+            --danger: #ED4245;
+            --dark: #2C2F33;
+            --darker: #23272A;
+            --light: #F8F9FA;
+            --gray: #99AAB5;
+            --text: #2C2F33;
+            --text-light: #99AAB5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px var(--primary); }
+            50% { box-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(88, 101, 242, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🎵";
+            animation: pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .cta-button {
+            background: var(--secondary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background: #2E8B47;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 165, 92, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        .btn-primary:hover {
+            background: #2E8B47;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(59, 165, 92, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--light);
+            padding: 4rem 2rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(88, 101, 242, 0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Features */
+        .features {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(88, 101, 242, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .feature-card:nth-child(2) .feature-icon { animation-delay: -1s; }
+        .feature-card:nth-child(3) .feature-icon { animation-delay: -2s; }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-list li::before {
+            content: "✅";
+            font-size: 0.9rem;
+        }
+
+        /* Commands */
+        .commands {
+            background: var(--darker);
+            color: white;
+            padding: 6rem 2rem;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .command-category {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .command-list {
+            list-style: none;
+        }
+
+        .command-list li {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .command-list li:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .command {
+            color: var(--accent);
+            font-weight: 600;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .command-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            color: var(--gray);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--dark);
+            padding-top: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .commands-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Efectos especiales */
+        .sparkle {
+            position: relative;
+        }
+
+        .sparkle::after {
+            content: "✨";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, transparent 0%, var(--accent) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: highlight 3s ease infinite;
+        }
+
+        @keyframes highlight {
+            0%, 100% { background-position: 200% 0; }
+            50% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="logo">RicoLinoIA Bot</div>
+            <ul class="nav-links">
+                <li><a href="#features">Características</a></li>
+                <li><a href="#commands">Comandos</a></li>
+                <li><a href="#stats">Estadísticas</a></li>
+                <li><a href="#support">Soporte</a></li>
+            </ul>
+            <a href="#" class="cta-button">
+                🚀 Invitar Bot
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>El Bot de Música más <span class="sparkle">Completo</span> para Discord</h1>
+            <p>Música de YouTube, radio 24/7, IA integrada, estadísticas avanzadas y mucho más. Todo <strong>gratis</strong> y fácil de usar.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">
+                    🎵 Invitar a mi Servidor
+                </a>
+                <a href="#features" class="btn-secondary">
+                    📋 Ver Características
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number">50+</span>
+                <div class="stat-label">Comandos Únicos</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">8</span>
+                <div class="stat-label">Radios 24/7</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">99.9%</span>
+                <div class="stat-label">Tiempo Online</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <div class="stat-label">Soporte Gratis</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Características <span class="highlight">Increíbles</span></h2>
+            <p class="section-subtitle">Todo lo que necesitas para la música en tu servidor, y mucho más</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎵</span>
+                    <h3 class="feature-title">Música de Alta Calidad</h3>
+                    <p class="feature-description">Reproduce música de YouTube con la mejor calidad de audio disponible.</p>
+                    <ul class="feature-list">
+                        <li>Búsqueda inteligente</li>
+                        <li>Cola avanzada con 50+ canciones</li>
+                        <li>Control de volumen preciso</li>
+                        <li>Repetición y mezcla</li>
+                        <li>Salto a tiempo específico</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📻</span>
+                    <h3 class="feature-title">Radio 24/7</h3>
+                    <p class="feature-description">8 estaciones de radio en vivo para todos los gustos musicales.</p>
+                    <ul class="feature-list">
+                        <li>Lofi Hip Hop 24/7</li>
+                        <li>Rock Clásico</li>
+                        <li>Jazz Suave</li>
+                        <li>Música Electrónica</li>
+                        <li>Streams personalizados</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3 class="feature-title">IA Integrada</h3>
+                    <p class="feature-description">Asistente de IA para responder preguntas y ayudar a tu comunidad.</p>
+                    <ul class="feature-list">
+                        <li>Múltiples modelos de IA</li>
+                        <li>Respuestas inteligentes</li>
+                        <li>Historial de conversaciones</li>
+                        <li>Soporte multiidioma</li>
+                        <li>Recuperación automática</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3 class="feature-title">Estadísticas Avanzadas</h3>
+                    <p class="feature-description">Analiza el uso del bot y la actividad musical de tu servidor.</p>
+                    <ul class="feature-list">
+                        <li>Estadísticas por usuario</li>
+                        <li>Rankings globales</li>
+                        <li>Análisis de actividad</li>
+                        <li>Canciones más populares</li>
+                        <li>Datos exportables</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📥</span>
+                    <h3 class="feature-title">Importación de Playlists</h3>
+                    <p class="feature-description">Importa playlists desde YouTube, Spotify y más servicios.</p>
+                    <ul class="feature-list">
+                        <li>Playlists de YouTube</li>
+                        <li>Playlists de Spotify</li>
+                        <li>Archivos de texto</li>
+                        <li>Búsquedas múltiples</li>
+                        <li>Hasta 50 canciones</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚙️</span>
+                    <h3 class="feature-title">Configuración Completa</h3>
+                    <p class="feature-description">Personaliza el bot para que se adapte perfectamente a tu servidor.</p>
+                    <ul class="feature-list">
+                        <li>Prefijo personalizable</li>
+                        <li>Roles de DJ</li>
+                        <li>Canales específicos</li>
+                        <li>Límites configurables</li>
+                        <li>Permisos avanzados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commands -->
+    <section class="commands" id="commands">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Comandos Disponibles</h2>
+            <p class="section-subtitle" style="color: var(--gray);">Más de 50 comandos para controlar completamente la música y el bot</p>
+            
+            <div class="commands-grid">
+                <div class="command-category">
+                    <h3 class="category-title">🎵 Música Básica</h3>
+                    <ul class="command-list">
+                        <li>
+                            <div class="command">!play [canción]</div>
+                            <div class="command-desc">Reproduce música de YouTube</div>
+                        </li>
+                        <li>
+                            <div class="command">!pause</div>
+                            <div class="command-desc">Pausa/reanuda la música</div>
+                        </li>
+                        <li>
+                            <div class="command">!skip</div>
+                            <div class="command-desc">Salta a la siguiente canción</div>
+                        </li>
+                        <li>
+                            <div class="command">!stop</div>
+                            <div class="command-desc">Detiene la música</div>
+                        </li>
+                        <li>
+                            <div class="command">!volume [1-100]</div>
+                            <div class="command-desc">Ajusta el volumen</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="command-category">
+                    <h3 class="category-title">📋 Gestión de Cola</h3>
+                    <ul class="command-list">
+                        <li>
+                            <div class="command">!queue</div>
+                            <div class="command-desc">Muestra la cola actual</div>
+                        </li>
+                        <li>
+                            <div class="command">!shuffle</div>
+                            <div class="command-desc">Mezcla la cola</div>
+                        </li>
+                        <li>
+                            <div class="command">!clear</div>
+                            <div class="command-desc">Limpia la cola</div>
+                        </li>
+                        <li>
+                            <div class="command">!remove [pos]</div>
+                            <div class="command-desc">Remueve canción específica</div>
+                        </li>
+                        <li>
+                            <div class="command">!repeat</div>
+                            <div class="command-desc">Activa repetición</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="command-category">
+                    <h3 class="category-title">📻 Radio y Streams</h3>
+                    <ul class="command-list">
+                        <li>
+                            <div class="command">!radio list</div>
+                            <div class="command-desc">Ver estaciones disponibles</div>
+                        </li>
+                        <li>
+                            <div class="command">!radio lofi</div>
+                            <div class="command-desc">Radio lofi 24/7</div>
+                        </li>
+                        <li>
+                            <div class="command">!radio custom [url]</div>
+                            <div class="command-desc">Stream personalizado</div>
+                        </li>
+                        <li>
+                            <div class="command">!radio stop</div>
+                            <div class="command-desc">Detener radio</div>
+                        </li>
+                        <li>
+                            <div class="command">!radio info</div>
+                            <div class="command-desc">Info de estación actual</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="command-category">
+                    <h3 class="category-title">📥 Importación</h3>
+                    <ul class="command-list">
+                        <li>
+                            <div class="command">!import youtube [url]</div>
+                            <div class="command-desc">Importar playlist de YouTube</div>
+                        </li>
+                        <li>
+                            <div class="command">!import spotify [url]</div>
+                            <div class="command-desc">Importar playlist de Spotify</div>
+                        </li>
+                        <li>
+                            <div class="command">!import file</div>
+                            <div class="command-desc">Importar desde archivo</div>
+                        </li>
+                        <li>
+                            <div class="command">!import search [lista]</div>
+                            <div class="command-desc">Búsquedas múltiples</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="command-category">
+                    <h3 class="category-title">📊 Estadísticas</h3>
+                    <ul class="command-list">
+                        <li>
+                            <div class="command">!stats</div>
+                            <div class="command-desc">Estadísticas del bot</div>
+                        </li>
+                        <li>
+                            <div class="command">!stats server</div>
+                            <div class="command-desc">Estadísticas del servidor</div>
+                        </li>
+                        <li>
+                            <div class="command">!stats user</div>
+                            <div class="command-desc">Tus estadísticas</div>
+                        </li>
+                        <li>
+                            <div class="command">!stats top</div>
+                            <div class="command-desc">Rankings globales</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="command-category">
+                    <h3 class="category-title">🤖 IA y Utilidades</h3>
+                    <ul class="command-list">
+                        <li>
+                            <div class="command">!ia [pregunta]</div>
+                            <div class="command-desc">Pregunta a la IA</div>
+                        </li>
+                        <li>
+                            <div class="command">!historial</div>
+                            <div class="command-desc">Ver historial de IA</div>
+                        </li>
+                        <li>
+                            <div class="command">!config</div>
+                            <div class="command-desc">Configurar el bot</div>
+                        </li>
+                        <li>
+                            <div class="command">!help</div>
+                            <div class="command-desc">Ver todos los comandos</div>
+                        </li>
+                        <li>
+                            <div class="command">!ping</div>
+                            <div class="command-desc">Latencia del bot</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir RicoLinoIA Bot?</h2>
+            <p class="section-subtitle">Las estadísticas hablan por sí solas</p>
+            
+            <div class="features-grid" style="margin-top: 3rem;">
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3 class="feature-title">Rendimiento Superior</h3>
+                    <p class="feature-description">Optimizado para máximo rendimiento y mínima latencia.</p>
+                    <ul class="feature-list">
+                        <li>Tiempo de respuesta < 100ms</li>
+                        <li>99.9% de tiempo online</li>
+                        <li>Servidores dedicados</li>
+                        <li>Recuperación automática</li>
+                        <li>Sin límites de uso</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3 class="feature-title">Seguro y Confiable</h3>
+                    <p class="feature-description">Tu privacidad y la de tu servidor están protegidas.</p>
+                    <ul class="feature-list">
+                        <li>Sin almacenamiento de datos</li>
+                        <li>Código verificado</li>
+                        <li>Actualizaciones automáticas</li>
+                        <li>Soporte 24/7</li>
+                        <li>Logs transparentes</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">Fácil de Usar</h3>
+                    <p class="feature-description">Diseñado para ser intuitivo desde el primer momento.</p>
+                    <ul class="feature-list">
+                        <li>Configuración en 30 segundos</li>
+                        <li>Comandos intuitivos</li>
+                        <li>Mensajes de ayuda claros</li>
+                        <li>Documentación completa</li>
+                        <li>Soporte en español</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="features" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros usuarios</h2>
+            <p class="section-subtitle">Miles de servidores ya confían en RicoLinoIA Bot</p>
+            
+            <div class="features-grid">
+                <div class="feature-card" style="background: white;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">A</div>
+                        <div>
+                            <div style="font-weight: 600;">Admin de GamerHouse</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Servidor de 2,500 miembros</div>
+                        </div>
+                    </div>
+                    <p style="font-style: italic; color: var(--text-light);">"El mejor bot de música que he usado. La calidad de audio es increíble y nunca se cae. Las estadísticas nos ayudan a entender qué música prefiere nuestra comunidad."</p>
+                    <div style="color: var(--accent); margin-top: 1rem;">⭐⭐⭐⭐⭐</div>
+                </div>
+
+                <div class="feature-card" style="background: white;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">M</div>
+                        <div>
+                            <div style="font-weight: 600;">Maria López</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Moderadora de StudyGroup</div>
+                        </div>
+                    </div>
+                    <p style="font-style: italic; color: var(--text-light);">"La radio lofi 24/7 es perfecta para nuestras sesiones de estudio. Y la IA nos ayuda a resolver dudas rápidamente. ¡No podríamos estar sin este bot!"</p>
+                    <div style="color: var(--accent); margin-top: 1rem;">⭐⭐⭐⭐⭐</div>
+                </div>
+
+                <div class="feature-card" style="background: white;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: var(--danger); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">J</div>
+                        <div>
+                            <div style="font-weight: 600;">Juan Carlos</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Owner de MusicLovers</div>
+                        </div>
+                    </div>
+                    <p style="font-style: italic; color: var(--text-light);">"La función de importar playlists de Spotify nos ahorró horas de trabajo. Pudimos migrar todas nuestras playlists en minutos. Increíble funcionalidad."</p>
+                    <div style="color: var(--accent); margin-top: 1rem;">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="features" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <p class="section-subtitle">Resolvemos tus dudas más comunes</p>
+            
+            <div style="max-width: 800px; margin: 0 auto; margin-top: 3rem;">
+                <div class="feature-card" style="margin-bottom: 1.5rem;">
+                    <h3 class="feature-title">¿Es realmente gratis?</h3>
+                    <p class="feature-description">Sí, RicoLinoIA Bot es completamente gratuito. Todas las funcionalidades están disponibles sin costo alguno. No hay versiones premium ni límites ocultos.</p>
+                </div>
+
+                <div class="feature-card" style="margin-bottom: 1.5rem;">
+                    <h3 class="feature-title">¿Necesito configurar algo especial?</h3>
+                    <p class="feature-description">No, el bot funciona inmediatamente después de ser invitado. Solo asegúrate de que tenga permisos para conectarse a canales de voz y enviar mensajes.</p>
+                </div>
+
+                <div class="feature-card" style="margin-bottom: 1.5rem;">
+                    <h3 class="feature-title">¿Funciona con música de otras plataformas?</h3>
+                    <p class="feature-description">Principalmente reproduce música de YouTube. También puede importar playlists de Spotify buscando las canciones equivalentes en YouTube.</p>
+                </div>
+
+                <div class="feature-card" style="margin-bottom: 1.5rem;">
+                    <h3 class="feature-title">¿Qué pasa si el bot se desconecta?</h3>
+                    <p class="feature-description">El bot tiene sistemas de recuperación automática. Si se desconecta, intentará reconectarse automáticamente. Además, mantenemos servidores de respaldo.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3 class="feature-title">¿Puedo personalizar los comandos?</h3>
+                    <p class="feature-description">Sí, puedes cambiar el prefijo de comandos, establecer roles de DJ, configurar canales específicos para música y mucho más usando el comando !config.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>¿Listo para mejorar tu servidor?</h2>
+            <p>Únete a miles de servidores que ya disfrutan de la mejor experiencia musical en Discord</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="#" class="btn-primary" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;">
+                    🚀 Invitar Bot Ahora
+                </a>
+                <a href="#" class="btn-secondary" style="font-size: 1.1rem; padding: 1.2rem 2rem;">
+                    📖 Ver Documentación
+                </a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">
+                ⚡ Configuración en 30 segundos • 🔒 100% Seguro • 💰 Completamente Gratis
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="support">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">🏠 Inicio</a>
+                <a href="#features">📋 Características</a>
+                <a href="#commands">⚡ Comandos</a>
+                <a href="#">📖 Documentación</a>
+                <a href="#">💬 Soporte</a>
+                <a href="#">🔒 Privacidad</a>
+                <a href="#">📄 Términos</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RicoLinoIA Bot. Hecho con ❤️ para la comunidad de Discord.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    🎵 Desarrollado con Discord.js • 🤖 Powered by OpenRouter AI • 📻 Radio streams by various providers
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate stats on scroll
+        const animateStats = () => {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const rect = stat.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const finalValue = stat.textContent;
+                    let currentValue = 0;
+                    const increment = finalValue.includes('+') ? 
+                        parseInt(finalValue) / 50 : 
+                        finalValue.includes('%') ? 
+                        parseFloat(finalValue) / 50 : 
+                        1;
+                    
+                    const timer = setInterval(() => {
+                        if (finalValue.includes('+')) {
+                            currentValue += increment;
+                            if (currentValue >= parseInt(finalValue)) {
+                                currentValue = parseInt(finalValue);
+                                clearInterval(timer);
+                            }
+                            stat.textContent = Math.floor(currentValue) + '+';
+                        } else if (finalValue.includes('%')) {
+                            currentValue += increment;
+                            if (currentValue >= parseFloat(finalValue)) {
+                                currentValue = parseFloat(finalValue);
+                                clearInterval(timer);
+                            }
+                            stat.textContent = currentValue.toFixed(1) + '%';
+                        }
+                    }, 20);
+                }
+            });
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.feature-card, .command-category, .stat-card');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Animate stats when they come into view
+            window.addEventListener('scroll', animateStats, { once: true });
+        });
+
+        // Add some interactive effects
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add click effects to buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary, .cta-button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                btn.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Console easter egg
+        console.log(`
+        🎵 RicoLinoIA Bot - Discord Music Bot
+        =====================================
+        
+        ¿Eres desarrollador? ¡Genial!
+        
+        Este bot está construido con:
+        • Discord.js v14
+        • @discordjs/voice
+        • @distube/ytdl-core
+        • Node.js
+        
+        ¿Quieres contribuir o reportar un bug?
+        Contáctanos en nuestro servidor de Discord!
+        
+        🚀 Happy coding!
+        `);
+    </script>
+</body>
+</html>

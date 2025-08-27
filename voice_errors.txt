@@ -1,0 +1,7 @@
+[2025-07-01T20:22:49.268Z] ERROR: Error al obtener info del video: Could not extract functions
+[2025-07-01T20:31:55.077Z] ERROR: Error al obtener info (primer intento): Could not extract functions
+[2025-07-01T20:32:04.838Z] ERROR: Error al obtener info (segundo intento): Status code: 410
+[2025-07-01T20:32:04.840Z] ERROR: Error al procesar video: No se pudo obtener información del video después de varios intentos
+[2025-07-01T20:53:12.294Z] ERROR: Error al obtener info (primer intento): Could not extract functions
+[2025-07-01T20:53:20.165Z] ERROR: Error al obtener info (segundo intento): Status code: 410
+[2025-07-01T20:53:20.168Z] ERROR: Error al procesar video: No se pudo obtener información del video después de varios intentos

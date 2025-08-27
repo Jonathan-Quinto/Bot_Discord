@@ -1,0 +1,14 @@
+[2025-07-01T20:11:55.439Z] Bot iniciado correctamente
+[2025-07-01T20:11:55.464Z] Bot iniciado como RicoLinoIA#3048
+[2025-07-01T20:11:55.469Z] Todos los permisos OK en BOT TRY
+[2025-07-01T20:12:19.745Z] Obteniendo info del video: https://www.youtube.com/watch?v=E8gmARGvPlI
+[2025-07-01T20:12:22.273Z] ERROR: Error en !play: Could not extract functions
+[2025-07-01T20:34:32.873Z] Bot iniciado como RicoLinoIA#3048
+[2025-07-01T20:34:32.878Z] Todos los permisos OK en BOT TRY
+[2025-07-01T20:34:32.881Z] Bot iniciado correctamente
+[2025-07-01T20:41:35.096Z] Bot iniciado correctamente
+[2025-07-01T20:41:35.114Z] Bot iniciado como RicoLinoIA#3048
+[2025-07-01T20:41:35.119Z] Todos los permisos OK en BOT TRY
+[2025-07-01T20:43:18.269Z] Bot iniciado correctamente
+[2025-07-01T20:43:18.324Z] Bot iniciado como RicoLinoIA#3048
+[2025-07-01T20:43:18.327Z] Todos los permisos OK en BOT TRY

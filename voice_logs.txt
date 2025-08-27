@@ -1,0 +1,32 @@
+[2025-07-01T20:21:36.874Z] Bot iniciado correctamente
+[2025-07-01T20:22:42.977Z] Intentando conectar al canal: General (1389649552465723646)
+[2025-07-01T20:22:44.189Z] Conexión establecida exitosamente en General
+[2025-07-01T20:22:49.268Z] ERROR: Error al obtener info del video: Could not extract functions
+[2025-07-01T20:29:45.782Z] Bot iniciado correctamente
+[2025-07-01T20:30:46.963Z] Bot iniciado correctamente
+[2025-07-01T20:31:18.041Z] Solicitud de reproducción de jonny__7779: https://youtu.be/E8gmARGvPlI?si=4W22ZeDQaT7zKDeA
+[2025-07-01T20:31:18.047Z] Intentando conectar al canal: General (1389649552465723646)
+[2025-07-01T20:31:20.681Z] Conexión establecida exitosamente en General
+[2025-07-01T20:31:20.682Z] Conectado exitosamente a General
+[2025-07-01T20:31:20.684Z] Obteniendo información para URL: https://www.youtube.com/watch?v=E8gmARGvPlI
+[2025-07-01T20:31:55.077Z] ERROR: Error al obtener info (primer intento): Could not extract functions
+[2025-07-01T20:31:55.089Z] Intentando con configuración alternativa...
+[2025-07-01T20:32:04.838Z] ERROR: Error al obtener info (segundo intento): Status code: 410
+[2025-07-01T20:32:04.840Z] ERROR: Error al procesar video: No se pudo obtener información del video después de varios intentos
+[2025-07-01T20:33:56.505Z] Bot iniciado correctamente
+[2025-07-01T20:41:55.408Z] Bot iniciado correctamente
+[2025-07-01T20:42:38.830Z] Bot iniciado correctamente
+[2025-07-01T20:43:55.662Z] Bot iniciado correctamente
+[2025-07-01T20:51:14.824Z] Bot iniciado correctamente
+[2025-07-01T20:51:59.758Z] Bot iniciado correctamente
+[2025-07-01T20:52:36.298Z] Bot iniciado correctamente
+[2025-07-01T20:52:47.233Z] Bot iniciado correctamente
+[2025-07-01T20:53:00.773Z] Solicitud de reproducción de jonny__7779: https://youtu.be/E8gmARGvPlI?si=4W22ZeDQaT7zKDeA
+[2025-07-01T20:53:00.780Z] Intentando conectar al canal: General (1389649552465723646)
+[2025-07-01T20:53:03.647Z] Conexión establecida exitosamente en General
+[2025-07-01T20:53:03.648Z] Conectado exitosamente a General
+[2025-07-01T20:53:03.650Z] Obteniendo información para URL: https://www.youtube.com/watch?v=E8gmARGvPlI
+[2025-07-01T20:53:12.294Z] ERROR: Error al obtener info (primer intento): Could not extract functions
+[2025-07-01T20:53:12.297Z] Intentando con configuración alternativa...
+[2025-07-01T20:53:20.165Z] ERROR: Error al obtener info (segundo intento): Status code: 410
+[2025-07-01T20:53:20.168Z] ERROR: Error al procesar video: No se pudo obtener información del video después de varios intentos
